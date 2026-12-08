@@ -6,7 +6,7 @@
 <title>Astro Disha</title>
 <meta name="description" content="Explore the nine astrology stones in 3D and find the one matched to your rashi. Preview site with sample products.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%23b0002f%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2217%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%2020%2020%29%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M20%208l9%208-9%2016-9-16z%22%20fill%3D%22%23fff4ef%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Figtree:wght@500;600;700;800&family=Modak&family=Mukta:wght@500;600;700;800&family=Rozha+One&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Figtree:wght@500;600;700;800&family=Modak&family=Hanken+Grotesk:wght@400;500;600;700&family=Mukta:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Sanskrit&display=swap">
 <style>
 /* base styles = the Pop look. Fusion and Heritage override it in looks.css; each stone sets the palette. */
 :root{
@@ -204,6 +204,7 @@ main section[id]{scroll-margin-top:var(--hd)}
 .wheel{position:relative;width:min(100%,360px);aspect-ratio:1;margin-inline:auto;border-radius:50%;border:2px dashed #fff4;container-type:inline-size}
 .finder-pick>[role="tabpanel"]{min-width:0}
 .wheel button{position:absolute;width:19cqw;height:19cqw;translate:-50% -50%;border-radius:50%;background:color-mix(in srgb,var(--night) 84%,#fff);border:2px solid #ffffff26;display:grid;place-content:center;line-height:1.15;font-weight:700;font-size:max(10px,2.6cqw);transition:scale .25s,background .25s}
+.wheel button i,.wheel button .sa,.wheel button .en{display:none}
 .wheel button b{font:400 max(16px,5.2cqw)/1.1 var(--mantra)}
 .wheel button:hover{scale:1.1}
 .wheel button[aria-pressed="true"]{background:var(--c-bg);color:var(--c-ink);border-color:var(--spark);scale:1.16}
@@ -620,6 +621,166 @@ html[data-look="heritage"]{
 [data-look="heritage"] .cta .pill-btn.solid{background:var(--night);border-color:var(--night);color:var(--gold)}
 [data-look="heritage"] .foot{border-top:1px solid var(--gold)}
 [data-look="heritage"] .toast{border:1px solid var(--gold);border-radius:4px}
+
+/* ================= EMERALD: deep green, gold and ivory, a kundli frame around the stone ================= */
+html[data-look="emerald"]{
+  --paper:#fffdf6; --paper-ink:#0b3a2a; --night:#04221a; --night-ink:#f2e9cf; --spark:#e6c86e; --gold:#c9a24a; --gold-lite:#ecd98f; --gold-deep:#8a6b22;
+  --ivory:#faf7ee; --cream:#f2edda; --muted:#56665d; --goldfill:linear-gradient(135deg,#f3e2a4,#d6b258 48%,#a9822b); --hair:color-mix(in srgb,var(--gold) 55%,transparent);
+  --display:"Playfair Display","Tiro Devanagari Sanskrit",Georgia,serif; --body:"Hanken Grotesk","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --radius:12px; --hand:#ecd98f;
+}
+[data-look="emerald"] body{background:var(--ivory);color:var(--paper-ink)}
+[data-look="emerald"] h1,[data-look="emerald"] h2{font-weight:600;line-height:1.12}
+[data-look="emerald"] h2{font-size:clamp(28px,3.4vw,44px)}
+[data-look="emerald"] .orbit,[data-look="emerald"] .star,[data-look="emerald"] .hero-name,[data-look="emerald"] .peek,[data-look="emerald"] .wave,[data-look="emerald"] .stage-hindi{display:none}
+[data-look="emerald"] .loader,[data-look="emerald"] .wipe{color:var(--night-ink);font-weight:600}
+[data-look="emerald"] .pill-btn{border-radius:6px;font-weight:700}
+[data-look="emerald"] .pill-btn:hover{transform:translateY(-2px)}
+
+/* announcement bar and a full-width header band */
+[data-look="emerald"] .marquee{background:#0a3a2c;color:var(--gold-lite);font:500 12px var(--display);letter-spacing:.1em}
+[data-look="emerald"] .marquee-track span::after{content:"◆";color:var(--gold);font-size:8px}
+[data-look="emerald"] .top{background:var(--night);padding-top:0;pointer-events:auto;border-bottom:1px solid var(--hair)}
+[data-look="emerald"] .bar{background:none;color:var(--night-ink);box-shadow:none;border-radius:0;height:var(--hd);padding:0}
+[data-look="emerald"] .logo{gap:10px;padding:0;font:500 18px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--night-ink)}
+[data-look="emerald"] .logo svg{display:none}
+[data-look="emerald"] .logo::before{content:"";width:40px;height:40px;flex:none;border-radius:50%;background:var(--emblem) center/cover}
+[data-look="emerald"] .logo span::after{content:"Stars · Stones · Guidance";display:block;margin-top:5px;font-size:8.5px;letter-spacing:.24em;color:var(--gold);opacity:.9}
+[data-look="emerald"] .tabs button{border-radius:0;font-weight:600;letter-spacing:.04em;color:var(--night-ink)}
+[data-look="emerald"] .tabs button:hover:not([aria-current="true"]){background:none;color:var(--gold-lite)}
+[data-look="emerald"] .tabs button[aria-current="true"]{color:var(--gold-lite)}
+[data-look="emerald"] .tabs-ink{background:none;border-radius:0;border-bottom:2px solid var(--gold)}
+[data-look="emerald"] #cartBtn{background:none;border:1px solid var(--gold);color:var(--night-ink);min-height:38px;padding:4px 12px;font-weight:600}
+[data-look="emerald"] #cartCount{background:var(--gold);color:#1c1404;border-radius:4px}
+[data-look="emerald"] .looks-toggle{border-radius:6px}
+[data-look="emerald"] .mega{background:var(--paper);border:1px solid var(--gold);border-radius:12px}
+[data-look="emerald"] .tabbar{background:var(--night);color:var(--night-ink);border-top:1px solid var(--hair)}
+[data-look="emerald"] .tabbar button[aria-current="true"]{background:var(--goldfill);color:#1c1404}
+
+/* hero: dark green with a soft glow and a fine weave, gold gradient name, framed stone */
+[data-look="emerald"] .hero{background:var(--bg);color:var(--ink)}
+[data-look="emerald"] .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 74% at 74% 46%,color-mix(in srgb,var(--giant) 72%,transparent),transparent 72%),repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 5px)}
+[data-look="emerald"] .hero-info .chip{background:none;color:var(--gold);padding:0;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+[data-look="emerald"] .hero-info h1 .en{display:block;font-size:clamp(46px,6vw,80px);line-height:1.04;background:linear-gradient(180deg,#f7ebb8,#d2ab50);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-look="emerald"] .hero-info h1 .loc{display:block;font-size:20px;font-weight:500;margin-top:4px}
+[data-look="emerald"] .blurb{font-size:16px;max-width:40ch;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+[data-look="emerald"] .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-block:1px solid var(--hair);margin-block:4px}
+[data-look="emerald"] .facts li{padding:8px 8px 7px;font-weight:700;font-size:13px;line-height:1.3}
+[data-look="emerald"] .facts li+li{border-left:1px solid var(--hair)}
+[data-look="emerald"] .facts small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+[data-look="emerald"] .cta-row{grid-auto-flow:column;align-items:center;justify-content:start;gap:18px;margin-top:4px}
+[data-look="emerald"] .cta-row .price{order:2;font-weight:600}
+[data-look="emerald"] .hero .pill-btn.solid{background:var(--goldfill);border-color:#f3e2a4;color:#1c1404;box-shadow:0 10px 22px -12px #000b,inset 0 1px 0 #fff8}
+[data-look="emerald"] .hero .round{border:1px solid var(--gold);color:var(--gold-lite)}
+.em-frame{position:absolute;border-radius:14px;border:1px solid var(--gold);background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--giant) 85%,var(--deep)),var(--deep) 78%);box-shadow:0 30px 50px -30px #000c,inset 0 0 0 8px var(--deep),inset 0 0 0 9px var(--hair);overflow:hidden}
+.em-frame::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 1px 5px)}
+.em-frame i{position:absolute;width:9px;height:9px;rotate:45deg;background:var(--gold)}
+.em-frame i:nth-child(1){left:4px;top:4px}.em-frame i:nth-child(2){right:4px;top:4px}.em-frame i:nth-child(3){left:4px;bottom:4px}.em-frame i:nth-child(4){right:4px;bottom:4px}
+.em-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.em-frame circle,.em-frame path{fill:none;stroke:var(--gold);stroke-width:.9}
+.em-frame .pl{stroke:var(--gold-lite);stroke-width:.8}
+.em-grid path{stroke-opacity:.8}
+.em-grid text{fill:var(--gold-lite);font:500 8px var(--display);text-anchor:middle;dominant-baseline:central;opacity:.9}
+.em-ring.turn{animation:spin 360s linear infinite}
+@media(min-width:861px){
+  [data-look="emerald"] .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"left gem" "dots dots";padding-block:14px 30px;gap:12px 32px}
+  [data-look="emerald"] .slot-a{width:min(46%,34vh,270px);justify-self:center}
+  [data-look="emerald"] .hero-side.left{justify-content:center}
+  [data-look="emerald"] .hero-side.right{grid-area:gem;align-self:center;align-items:stretch;pointer-events:none;z-index:3}
+  [data-look="emerald"] .right .arrows{justify-content:space-between}
+  [data-look="emerald"] .right .arrows button{pointer-events:auto}
+  [data-look="emerald"] .hero-info{max-width:440px}
+}
+@media(max-width:860px){
+  [data-look="emerald"] .hero::before{background:radial-gradient(ellipse 80% 40% at 50% 26%,color-mix(in srgb,var(--giant) 72%,transparent),transparent 72%),repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 5px)}
+  [data-look="emerald"] .slot-a{--ws:min(48vw,max(150px,26svh),210px);width:var(--ws);margin-top:calc(var(--ws)*.46);margin-bottom:calc(var(--ws)*.4)}
+  [data-look="emerald"] .hero-grid{gap:8px}
+  [data-look="emerald"] .hero-info{gap:6px}
+  [data-look="emerald"] .hero-info h1 .en{font-size:42px}
+  [data-look="emerald"] .blurb{font-size:14.5px}
+  [data-look="emerald"] .facts{margin-block:0}
+  [data-look="emerald"] .facts li{padding:5px 6px;font-size:12.5px}
+  [data-look="emerald"] .hero-side.right{align-self:center}
+  [data-look="emerald"] .cta-row{justify-content:center}
+}
+[data-look="emerald"] .stone-tabs button{border-radius:10px;border:1px solid var(--hair);background:#ffffff0a;color:var(--ink);font-weight:600}
+[data-look="emerald"] .stone-tabs button[aria-selected="true"]{background:var(--goldfill);color:#1c1404;border-color:var(--gold-lite)}
+
+/* ivory sections: dark-green ink, gold hairlines, a gold diamond rule under each heading */
+[data-look="emerald"] :is(.about,.finder,.shop,.ritual,.ptabs,.pdp){color:var(--paper-ink);--accent:#0b3a2a;--accent-ink:#f4ecd2}
+[data-look="emerald"] .lede,[data-look="emerald"] .fine{color:var(--muted);font-weight:500}
+[data-look="emerald"] :is(.about-copy h2,.finder h2,.shop-head h2,.ritual h2)::after{content:"◆";display:block;color:var(--gold);font-size:10px;line-height:1;margin-top:14px;width:200px;height:10px;background:linear-gradient(90deg,var(--gold),transparent) 18px 50%/182px 1px no-repeat}
+[data-look="emerald"] :is(.finder h2,.ritual h2)::after{text-align:center;margin-inline:auto;width:min(260px,70%);background:linear-gradient(90deg,transparent,var(--gold)) left 50%/44% 1px no-repeat,linear-gradient(90deg,var(--gold),transparent) right 50%/44% 1px no-repeat}
+[data-look="emerald"] .about{background:var(--cream);margin-top:0;padding-top:52px;box-shadow:inset 0 14px 16px -14px #04221a66}
+[data-look="emerald"] .bubbles li{border-radius:12px;border:1px solid var(--hair);background:var(--paper);animation:none;justify-items:start;text-align:left;box-shadow:0 16px 26px -24px #0b3a2a99}
+[data-look="emerald"] .bubbles li:nth-child(2),[data-look="emerald"] .bubbles li:nth-child(3){background:var(--paper-ink);color:var(--night-ink);border-color:var(--gold)}
+[data-look="emerald"] .bubbles li:hover{scale:1;translate:0 -4px}
+[data-look="emerald"] .bubbles h3{font:600 18px/1.2 var(--display)}
+[data-look="emerald"] .finder{background:var(--ivory);background-image:none}
+[data-look="emerald"] .seg{background:var(--paper);border:1px solid var(--hair);border-radius:8px;padding:4px}
+[data-look="emerald"] .seg button{border-radius:5px;font-weight:600}
+[data-look="emerald"] .seg button[aria-selected="true"]{background:var(--paper-ink);color:var(--gold-lite)}
+[data-look="emerald"] .wheel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,420px);aspect-ratio:auto;border:0;border-radius:0;container-type:normal}
+[data-look="emerald"] .needle,[data-look="emerald"] .hub,[data-look="emerald"] .wheel button b,[data-look="emerald"] .wheel button .en3{display:none}
+[data-look="emerald"] .wheel button{position:static;translate:none;width:auto;height:auto;min-height:84px;padding:8px 4px;gap:1px;align-content:center;justify-items:center;border-radius:10px;background:var(--paper);border:1px solid var(--hair);color:var(--paper-ink);font-size:12px;font-weight:500;box-shadow:0 10px 18px -16px #0b3a2a88}
+[data-look="emerald"] .wheel button i{display:block;font:600 14px/1 var(--display);color:var(--gold-deep)}
+[data-look="emerald"] .wheel button .sa{display:block;font:600 clamp(16px,4.4vw,21px)/1.15 var(--display)}
+[data-look="emerald"] .wheel button .en{display:block;color:var(--muted)}
+[data-look="emerald"] .wheel button:hover{scale:1.02}
+[data-look="emerald"] .wheel button[aria-pressed="true"]{background:var(--paper-ink);color:var(--gold-lite);border-color:var(--paper-ink);scale:1;box-shadow:0 14px 22px -12px #0b3a2acc}
+[data-look="emerald"] .wheel button[aria-pressed="true"] i{color:var(--gold)}
+[data-look="emerald"] .wheel button[aria-pressed="true"] .en{color:#c9d6cb}
+[data-look="emerald"] .intents button{background:var(--paper);border:1px solid var(--hair);color:var(--paper-ink);border-radius:10px;font-weight:600}
+[data-look="emerald"] .intents button .glyph{color:var(--gold-deep)}
+[data-look="emerald"] .intents button[aria-pressed="true"]{background:var(--paper-ink);color:var(--gold-lite);border-color:var(--paper-ink)}
+[data-look="emerald"] .intents button[aria-pressed="true"] .glyph{color:var(--gold)}
+[data-look="emerald"] .match{background:var(--paper);color:var(--paper-ink);border:1px solid var(--hair);border-top:3px solid var(--gold);border-radius:12px;padding:0 0 22px;overflow:hidden;box-shadow:0 26px 40px -30px #0b3a2a99}
+[data-look="emerald"] .match-gem{padding:14px 0 10px;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--c-bg) 70%,#3fa57f),var(--c-bg) 75%)}
+[data-look="emerald"] .match canvas{filter:drop-shadow(0 14px 14px #0009)}
+[data-look="emerald"] .match-copy{padding:14px 22px 0}
+[data-look="emerald"] .match .chip{background:none;color:var(--gold-deep);padding:0;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+[data-look="emerald"] .match h3{font-weight:600}
+[data-look="emerald"] .match .pill-btn{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--gold-lite)}
+[data-look="emerald"] .card{background:var(--paper);color:var(--paper-ink);border:1px solid var(--hair);border-radius:12px;box-shadow:0 18px 30px -24px #0b3a2a99}
+[data-look="emerald"] .card-body{padding:12px 14px 14px}
+[data-look="emerald"] .card-body strong{font:600 20px/1.15 var(--display)}
+[data-look="emerald"] .card-body span{color:var(--muted)}
+[data-look="emerald"] .card-body em{color:var(--gold-deep)}
+[data-look="emerald"] .card.quiz{background:var(--paper-ink);color:var(--night-ink);border-color:var(--gold)}
+[data-look="emerald"] .card.quiz .glyph{color:var(--gold)}
+[data-look="emerald"] .steps b{background:var(--paper-ink);color:var(--gold-lite);border:1px solid var(--gold);font:600 22px/1 var(--display);padding-top:0}
+[data-look="emerald"] .steps::before{border-top:1px dashed var(--gold)}
+[data-look="emerald"] .cta{background:var(--goldfill);color:#1c1404}
+[data-look="emerald"] .cta .pill-btn.solid{background:var(--night);border-color:var(--night);color:var(--gold-lite)}
+[data-look="emerald"] .foot{border-top:1px solid var(--gold)}
+[data-look="emerald"] .toast{border:1px solid var(--gold);border-radius:8px}
+
+/* product page: framed stage, ivory buy card, dark-green wear cards */
+[data-look="emerald"] .stage::before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--chart) center/90% no-repeat,radial-gradient(ellipse at 50% 44%,var(--giant),var(--bg) 62%,var(--deep));border:1px solid var(--gold);box-shadow:0 30px 50px -34px #000c,inset 0 0 0 7px var(--deep),inset 0 0 0 8px var(--hair)}
+[data-look="emerald"] .stage.flat::before{display:block}
+[data-look="emerald"] .thumbs canvas{border:1px solid var(--hair);border-radius:10px}
+[data-look="emerald"] .thumbs button[aria-pressed="true"] canvas{border:2px solid var(--gold);transform:none;box-shadow:0 0 0 2px var(--paper-ink)}
+[data-look="emerald"] .buy{border:1px solid var(--hair);border-top:3px solid var(--gold);box-shadow:0 30px 50px -38px #0b3a2acc}
+[data-look="emerald"] .buy .chip{border-radius:4px}
+[data-look="emerald"] .opts span,[data-look="emerald"] .qty,[data-look="emerald"] select,[data-look="emerald"] .siblings a,[data-look="emerald"] .hint,[data-look="emerald"] .drag-hint{border-radius:6px}
+[data-look="emerald"] .siblings a:hover{background:var(--paper-ink);color:var(--gold-lite);border-color:var(--paper-ink)}
+[data-look="emerald"] .assure li::before{content:"◆ ";color:var(--gold-deep)}
+[data-look="emerald"] .wear-grid li{border-radius:12px;border:1px solid var(--gold)}
+[data-look="emerald"] .words li{rotate:0deg;border-radius:8px;border:1px solid var(--gold)}
+[data-look="emerald"] figure canvas{border-radius:12px;border:1px solid var(--gold)}
+@media(max-width:860px){
+  [data-look="emerald"] .about-copy h2::after{text-align:center;margin-inline:auto;width:min(260px,70%);background:linear-gradient(90deg,transparent,var(--gold)) left 50%/44% 1px no-repeat,linear-gradient(90deg,var(--gold),transparent) right 50%/44% 1px no-repeat}
+}
+@media(max-width:440px){
+  [data-look="emerald"] .logo{gap:8px;font-size:15px;letter-spacing:.14em}
+  [data-look="emerald"] .logo::before{width:34px;height:34px}
+  [data-look="emerald"] .logo span::after{font-size:7.5px;letter-spacing:.17em}
+  [data-look="emerald"] #cartBtn{padding:4px 9px;gap:6px}
+  [data-look="emerald"] .bar{gap:6px}
+}
+@media(max-width:380px){
+  [data-look="emerald"] .logo span::after{display:none}
+  [data-look="emerald"] .logo{font-size:14px;letter-spacing:.12em}
+}
 </style>
 </head>
 <body>
@@ -639,7 +800,7 @@ html[data-look="heritage"]{
   </nav>
   <div class="looks" id="looks">
     <button type="button" class="looks-toggle" id="looksToggle" aria-expanded="false" aria-controls="looksOpts"><i aria-hidden="true"></i><b id="lookNow">Look</b></button>
-    <div class="looks-opts" id="looksOpts" role="group" aria-label="Template look (preview)"><span aria-hidden="true">Look</span><button type="button" data-set-look="pop">Pop</button><button type="button" data-set-look="fusion">Fusion</button><button type="button" data-set-look="heritage">Heritage</button></div>
+    <div class="looks-opts" id="looksOpts" role="group" aria-label="Template look (preview)"><span aria-hidden="true">Look</span><button type="button" data-set-look="pop">Pop</button><button type="button" data-set-look="fusion">Fusion</button><button type="button" data-set-look="heritage">Heritage</button><button type="button" data-set-look="emerald">Emerald</button></div>
   </div>
   <button class="pill-btn solid" id="cartBtn" aria-controls="cart">Cart <b id="cartCount">0</b></button>
 </div>
@@ -919,7 +1080,7 @@ const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 </script>
 <script>
 /* ---------- three template looks. Each one re-colours the nine stones and draws its own hero frame. ---------- */
-const LOOK_NAMES = { pop:'Pop', fusion:'Fusion', heritage:'Heritage' };
+const LOOK_NAMES = { pop:'Pop', fusion:'Fusion', heritage:'Heritage', emerald:'Emerald' };
 const KEYS = ['bg','deep','ink','accent','accent-ink','pop','pop-ink','giant'];
 const palettes = rows => Object.fromEntries(Object.entries(rows).map(([id, v]) => [id, Object.fromEntries(v.split(' ').map((c, i) => [KEYS[i], '#' + c]))]));
 const PALETTES = {
@@ -946,6 +1107,10 @@ const PALETTES = {
     'cats-eye':'1c1904 2a2608 f4edc6 e3bd6a 2a1405 cbb221 1c1904 4a4310'
   })
 };
+/* Emerald: one deep-green identity, only nudged toward each stone's own colour */
+const mix = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const EM_POP = { ruby:'#e8405d', pearl:'#eee9dc', coral:'#f0693f', emerald:'#3fd596', 'yellow-sapphire':'#f4c63a', diamond:'#c4e2ff', 'blue-sapphire':'#6a88ff', hessonite:'#ee9433', 'cats-eye':'#d6c23a' };
+PALETTES.emerald = Object.fromEntries(Object.entries(EM_POP).map(([id, pop]) => [id, { bg:mix('#0a3b2c', pop, .05), deep:mix('#062a1f', pop, .04), ink:'#f4ecd2', accent:'#dcb85f', 'accent-ink':'#1c1404', pop, 'pop-ink':'#0b2a1f', giant:mix('#22705a', pop, .1) }]));
 let LOOK = (() => {
   const ok = v => LOOK_NAMES[v] ? v : null; let asked = null, saved = null;
   try { asked = new URLSearchParams(location.search).get('look'); } catch (e) {}
@@ -972,6 +1137,25 @@ function heritageHalo(g) {
   return `<svg class="astrolabe" viewBox="${-R-2} ${-R-2} ${2*R+4} ${2*R+4}" style="left:${g.x}px;top:${g.y}px;width:${2*R+4}px;height:${2*R+4}px">
     <circle class="disc" r="${R}"/><circle r="${R}"/><circle r="${R - 4}"/><circle r="${t0}"/><circle r="${r}" stroke-dasharray="1 5"/><circle r="${Math.max(10, r - 36)}"/>
     <g class="turn">${ticks}${text}</g></svg>`;
+}
+
+/* emerald frame: a gold double-ruled panel, a north-Indian kundli chart and a zodiac ring carrying the nine stones */
+const EM_NUM = [[0,-.5],[-.5,-.86],[-.86,-.5],[-.5,0],[-.86,.5],[-.5,.86],[0,.5],[.5,.86],[.86,.5],[.5,0],[.86,-.5],[.5,-.86]];
+const EM_GRID = 'M-66-66H66V66H-66ZM-66-66L66 66M66-66L-66 66M0-66L66 0L0 66L-66 0Z';
+const emTicks = () => spokes(72, i => `<path d="M0 -94V${i % 6 ? -97 : -100}"/>`);
+function emeraldHalo(g) {
+  const R = Math.max(70, Math.min(g.s * .8, (g.w - 30) / 2.28, (g.y - 6) / 1.14)), P = R * 1.14;
+  const petals = spokes(12, () => '<path d="M0 -80Q6 -86 0 -92Q-6 -86 0 -80Z" transform="rotate(15)"/>');
+  const planets = Object.values(EM_POP).map((c, i) => { const a = (i * 40 - 90) * Math.PI / 180, x = (100 * Math.cos(a)).toFixed(1), y = (100 * Math.sin(a)).toFixed(1);
+    return `<circle class="pl" cx="${x}" cy="${y}" r="5.6" fill="${c}"/><circle cx="${(x - 1.8).toFixed(1)}" cy="${(y - 1.8).toFixed(1)}" r="1.6" fill="#fff" opacity=".7" stroke="none"/>`; }).join('');
+  return `<div class="em-frame" style="left:${g.x - P}px;top:${g.y - P}px;width:${2 * P}px;height:${2 * P}px"><i></i><i></i><i></i><i></i>
+    <svg viewBox="-114 -114 228 228" aria-hidden="true"><g class="em-grid"><path d="${EM_GRID}"/>${EM_NUM.map(([x, y], k) => `<text x="${x * 66}" y="${y * 66}">${k + 1}</text>`).join('')}</g>
+    <g class="em-ring turn"><circle r="100"/><circle r="94"/><circle r="78" stroke-dasharray="1 4"/>${emTicks()}${petals}${planets}</g></svg></div>`;
+}
+{ /* the same chart and an emblem as CSS images: product stage, shop tiles and the header logo */
+  const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`, root = document.documentElement.style;
+  root.setProperty('--chart', uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-114 -114 228 228" fill="none" stroke="#c9a24a" stroke-opacity=".5" stroke-width=".9"><circle r="100"/><circle r="94"/>${emTicks()}<path d="${EM_GRID}"/></svg>`));
+  root.setProperty('--emblem', uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><circle r="48" fill="#0b3a2b" stroke="#c9a24a" stroke-width="3"/><circle r="41" fill="none" stroke="#c9a24a" stroke-width="1.2" stroke-dasharray="1 3"/><path d="M-26-26H26V26H-26ZM-26-26L26 26M26-26L-26 26M0-26L26 0L0 26L-26 0Z" fill="none" stroke="#dcb85f" stroke-width="2"/><circle r="5" fill="#dcb85f"/></svg>`));
 }
 </script>
 <script>
@@ -1329,6 +1513,17 @@ function backdrop(ctx, s, W, H, floor) {
     ctx.restore();
     ctx.strokeStyle = gold; ctx.lineWidth = W*.006; ctx.strokeRect(W*.035, W*.035, W*.93, H - W*.07);
     if (floor) plinth(ctx, W, H, floor, t.deep, t.giant, gold);
+  } else if (LOOK === 'emerald') {
+    const gold = '#c9a24a', R = Math.max(W, H);
+    const g = ctx.createRadialGradient(W*.5, H*.44, 0, W*.5, H*.5, R*.74); g.addColorStop(0, t.giant); g.addColorStop(.5, t.bg); g.addColorStop(1, t.deep);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W*.5, H*.45); ctx.strokeStyle = gold; ctx.globalAlpha = .3; ctx.lineWidth = W*.003;
+    [.4, .43].forEach(k => { ctx.beginPath(); ctx.arc(0, 0, W*k, 0, 7); ctx.stroke(); });
+    for (let i = 0; i < 72; i++) { ctx.rotate(Math.PI / 36); ctx.beginPath(); ctx.moveTo(0, -W*.43); ctx.lineTo(0, -W*(i % 6 ? .445 : .46)); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = gold; ctx.globalAlpha = .6; ctx.lineWidth = W*.004; ctx.strokeRect(W*.04, W*.04, W*.92, H - W*.08);
+    ctx.globalAlpha = .3; ctx.lineWidth = W*.0025; ctx.strokeRect(W*.06, W*.06, W*.88, H - W*.12); ctx.globalAlpha = 1;
+    if (floor) plinth(ctx, W, H, floor, t.deep, t.giant, gold);
   } else {
     const g = ctx.createRadialGradient(W*.5, H*.32, 0, W*.5, H*.45, Math.max(W,H)*.8);
     g.addColorStop(0, t.giant); g.addColorStop(.55, t.bg); g.addColorStop(1, t.deep);
@@ -1538,7 +1733,7 @@ function layoutHero() {
   g.ah = wide ? Math.max(g.s * 1.3, tabsTop - 20) : g.s * 1.36;
   [['--gx', g.x], ['--gy', g.y], ['--r', g.r]].forEach(([k, v]) => el.hero.style.setProperty(k, v + 'px'));
   const key = LOOK + Object.values(g).map(Math.round).join();
-  if (key !== haloKey) { haloKey = key; $('#halo').innerHTML = LOOK === 'fusion' ? fusionHalo(g) : LOOK === 'heritage' ? heritageHalo(g) : ''; }
+  if (key !== haloKey) { haloKey = key; $('#halo').innerHTML = LOOK === 'fusion' ? fusionHalo(g) : LOOK === 'heritage' ? heritageHalo(g) : LOOK === 'emerald' ? emeraldHalo(g) : ''; }
 }
 
 /* the stone leans toward the pointer */
@@ -1547,7 +1742,7 @@ addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || REDUCED)
 
 /* the stone travels from the hero to the story section as you scroll */
 let baseW = 0;
-const ARC = { pop:.08, fusion:.07, heritage:.12 };
+const ARC = { pop:.08, fusion:.07, heritage:.12, emerald:.07 };
 function drawJourney(t, now) {
   const h = el.home.getBoundingClientRect(), a = $('#slotA').getBoundingClientRect(), b = $('#slotB').getBoundingClientRect();
   if (!a.width) return;
@@ -1580,7 +1775,7 @@ const INTENTS = [['Confidence','ruby'], ['Calm','pearl'], ['Courage','coral'], [
 let sign = 4, intent = 0, needle = -60, matched = BY_ID.ruby;
 $('#wheel').insertAdjacentHTML('beforeend', RASHIS.map((r, i) => {
   const a = (i * 30 - 90) * Math.PI / 180, s = BY_ID[r.stone];
-  return `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${r.en}, ${r.sa}" data-sid="${s.id}" style="left:${50 + 40 * Math.cos(a)}%;top:${50 + 40 * Math.sin(a)}%;${cssVars(s)}"><b lang="hi">${r.hi}</b>${r.en.slice(0, 3)}</button>`;
+  return `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${r.en}, ${r.sa}" data-sid="${s.id}" style="left:${50 + 40 * Math.cos(a)}%;top:${50 + 40 * Math.sin(a)}%;${cssVars(s)}"><b lang="hi">${r.hi}</b><span class="en3">${r.en.slice(0, 3)}</span><i>${i + 1}</i><span class="sa">${r.sa}</span><span class="en">${r.en}</span></button>`;
 }).join(''));
 $('#intents').innerHTML = INTENTS.map(([label, id], i) => `<button type="button" data-i="${i}" aria-pressed="false" ${tint(BY_ID[id])}>${glyph(BY_ID[id].planet)}${label}</button>`).join('');
 function showMatch(s, chip, copy) {
